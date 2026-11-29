@@ -27,7 +27,7 @@ It is written from the perspective of an engineer who has to ship, not a lawyer:
 
 ## Quick start: triage a use case in 30 seconds
 
-No dependencies beyond Python 3.9+.
+No dependencies beyond Python 3.10+.
 
 ```bash
 python -m tools.risk_triage examples/cv-screening.json

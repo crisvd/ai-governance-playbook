@@ -1,0 +1,8 @@
+{
+  "name": "Invoice extraction to ERP",
+  "confidential_data": true,
+  "personal_data": true,
+  "external_api": true,
+  "acts_without_human_approval": true,
+  "irreversible_actions": true
+}

@@ -1,0 +1,2 @@
+vendor,plan_assessed,g1_no_training,g2_retention,g3_dpa_subprocessors,g4_encryption_sso,g5_breach_notice,regions,certifications,eval_score_own_set,cost_per_month_workload,weighted_score,decision,evidence_url,evidence_date,assessed_by
+EXAMPLE-VendorA,API (enterprise),yes,zero-retention available,yes,yes,72h,"us,eu",SOC2 II;ISO27001,0.00,0.00,0.00,pending,https://example.com/trust,2026-01-01,your-name

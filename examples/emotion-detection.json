@@ -1,0 +1,6 @@
+{
+  "name": "Employee mood detection via webcam",
+  "emotion_inference_work_school": true,
+  "personal_data": true,
+  "sensitive_data": true
+}

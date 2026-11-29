@@ -1,0 +1,5 @@
+{
+  "name": "Internal HR-policy Q&A assistant (RAG)",
+  "confidential_data": true,
+  "talks_to_people": true
+}

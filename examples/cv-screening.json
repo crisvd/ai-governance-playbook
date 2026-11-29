@@ -1,0 +1,7 @@
+{
+  "name": "Automatic CV screening",
+  "domains": ["employment"],
+  "personal_data": true,
+  "affects_individual_decisions": true,
+  "external_api": true
+}

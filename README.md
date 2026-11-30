@@ -25,6 +25,8 @@ It is written from the perspective of an engineer who has to ship, not a lawyer:
 | 6 | [Frameworks Crosswalk](docs/06-frameworks-crosswalk.md) | Mapping one control to NIST / ISO 42001 / EU AI Act / Ley 21.719 |
 | 7 | [`risk-triage` CLI](tools/risk_triage/) | Getting a first-pass risk tier + required controls from a YAML/JSON intake |
 
+Also: [Configuration & adaptation guide](docs/CONFIGURATION.md) (what to replace in each template, CLI fields, how to change the rules) and [What companies ask](docs/enterprise-qa.md).
+
 ## Quick start: triage a use case in 30 seconds
 
 No dependencies beyond Python 3.10+.

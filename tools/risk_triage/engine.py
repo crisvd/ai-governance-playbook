@@ -77,8 +77,8 @@ def assess(intake: dict) -> Result:
     domains = [k for k in intake.get("domains", []) if k in HIGH_RISK_DOMAINS]
     unknown_domains = [k for k in intake.get("domains", []) if k not in HIGH_RISK_DOMAINS]
 
-    personal = _truthy(intake, "personal_data")
     sensitive = _truthy(intake, "sensitive_data") or _truthy(intake, "minors")
+    personal = _truthy(intake, "personal_data") or sensitive      # health data or data of minors is personal data, declared or not
     affects_person = _truthy(intake, "affects_individual_decisions")
     public_facing = _truthy(intake, "public_facing") or _truthy(intake, "talks_to_people")
     confidential = _truthy(intake, "confidential_data")
@@ -99,7 +99,7 @@ def assess(intake: dict) -> Result:
 
     if personal or confidential or public_facing or _truthy(intake, "generates_public_content"):
         if personal:
-            reasons.append("Processes personal data")
+            reasons.append("Processes personal data" + (" (sensitive, or of minors)" if sensitive else ""))
         if confidential:
             reasons.append("Processes confidential company data")
         if public_facing:
@@ -132,19 +132,21 @@ def assess(intake: dict) -> Result:
     if not reasons:
         reasons.append("No personal/confidential data, no people-facing output, no high-risk domain")
 
-    controls = _controls_for(tier, personal, sensitive, external_api, autonomous, public_facing, bool(domains), affects_person)
+    controls = _controls_for(tier, personal, confidential, external_api, autonomous, public_facing, affects_person)
     return Result(name, tier, reasons, modifiers, [CONTROLS[c] for c in controls])
 
 
-def _controls_for(tier, personal, sensitive, external_api, autonomous, public_facing, high_domain, affects_person):
+def _controls_for(tier, personal, confidential, external_api, autonomous, public_facing, affects_person):
     if tier == "prohibited":
         return ["legal"]
     c: list[str] = ["aup"]
     if tier in ("limited", "high"):
         c += ["citations", "injection", "logging", "evals"]
     if personal and external_api:
-        c += ["masking", "vendor_gates"]
-    if personal or sensitive:
+        c += ["masking"]
+    if (personal or confidential) and external_api:
+        c += ["vendor_gates"]
+    if personal:
         c += ["authz"]
     if public_facing:
         c += ["disclosure"]

@@ -30,10 +30,10 @@ Exit codes: `0` ok · `1` tier is *prohibited* · `2` bad input (usable as a CI 
 | `name` | string | Use case name | Output only |
 | `domains` | list | Any of `employment, education, credit_insurance, essential_services, health, law_enforcement, migration, justice, biometric_identification, safety_component` | Any match ⇒ **high** |
 | `social_scoring`, `emotion_inference_work_school`, `untargeted_face_scraping`, `manipulative_techniques` | bool | Prohibited practices | Any ⇒ **prohibited** (only the `legal` control is returned) |
-| `personal_data`, `sensitive_data`, `minors`, `confidential_data` | bool | Data handled | Personal/confidential ⇒ at least **limited** |
+| `personal_data`, `sensitive_data`, `minors`, `confidential_data` | bool | Data handled | Any of them ⇒ at least **limited**; sensitive data and data of minors count as personal data |
 | `affects_individual_decisions` | bool | Output influences decisions about people | With sensitive data, or with personal data ⇒ **high** |
 | `public_facing`, `talks_to_people`, `generates_public_content` | bool | Exposure | ⇒ at least **limited**; adds the disclosure control |
-| `external_api` | bool | Data goes to a third-party AI service | With personal data adds *masking* and *vendor gates* |
+| `external_api` | bool | Data goes to a third-party AI service | With personal data adds *masking* and *vendor gates*; with confidential data, *vendor gates* |
 | `acts_without_human_approval`, `irreversible_actions`, `large_scale`, `opaque_output` | bool | Risk modifiers | Listed in the output; autonomy + irreversible on a *limited* case ⇒ **high** |
 
 ### Tiers → required controls
@@ -45,7 +45,7 @@ Exit codes: `0` ok · `1` tier is *prohibited* · `2` bad input (usable as a CI 
 | high | + human review, DPIA, bias testing, vendor gates, formal sign-off |
 | prohibited | only "escalate to legal" |
 
-Personal data + external API adds masking and vendor gates; any personal data adds an authorisation control; autonomy adds an approval control.
+Personal data + external API adds masking and vendor gates; confidential data + external API adds vendor gates; any personal data adds an authorisation control; autonomy adds an approval control.
 
 ## 3. Changing the rules
 
@@ -65,4 +65,4 @@ After any change run `python -m unittest discover -s tests -t .` (the examples i
 
 ## 5. Legal-status caveat
 
-Ley 21.719 is scheduled for 1 December 2026, with a postponement proposal reported. Verify the current status on LeyChile before relying on any date.
+Ley 21.719 was due to take effect on 1 December 2026; **Ley 21.855 (published 23 November 2026) postponed it to 15 October 2027**, according to secondary sources checked on 25 December 2026. **Confirm it in the official text** on LeyChile before relying on any date.

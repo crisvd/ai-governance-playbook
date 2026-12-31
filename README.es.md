@@ -18,12 +18,15 @@ Cada requisito legal o de riesgo se traduce a un **control técnico concreto**.
 6. [Mapa de equivalencias entre marcos (crosswalk)](docs/06-frameworks-crosswalk.md)
 7. [CLI `risk-triage`](tools/risk_triage/): entrega un nivel de riesgo y los controles requeridos a partir de un JSON de entrada.
 
+Requiere Python 3.10 o superior, sin dependencias:
+
 ```bash
+git clone https://github.com/crisvd/ai-governance-playbook && cd ai-governance-playbook
 python -m tools.risk_triage examples/cv-screening.json
 ```
 
 ## Aviso
 
-Material educativo y operativo, **no constituye asesoría legal**. La Ley 21.719 está programada para entrar en vigencia el 1 de diciembre de 2026 y se ha reportado un proyecto de postergación: **verifica el estado vigente** en [LeyChile](https://www.bcn.cl/leychile/navegar?idNorma=1209272). Los datos de proveedores cambian: completa la matriz con el contrato/DPA vigente y fecha cada dato.
+Material educativo y operativo, **no constituye asesoría legal**. La Ley 21.719 debía entrar en vigencia el 1 de diciembre de 2026; la **Ley 21.855 (publicada el 23 de noviembre de 2026) la postergó al 15 de octubre de 2027**, según fuentes secundarias revisadas el 25 de diciembre de 2026. **Confírmalo en el texto oficial** en [LeyChile](https://www.bcn.cl/leychile/navegar?idNorma=1209272). Los datos de proveedores cambian: completa la matriz con el contrato/DPA vigente y fecha cada dato.
 
-Licencia MIT.
+Licencia MIT. Cómo se usó IA: [AI-USAGE.md](AI-USAGE.md).

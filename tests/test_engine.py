@@ -42,6 +42,17 @@ class TestTiers(unittest.TestCase):
         r = assess({"personal_data": True, "external_api": True})
         self.assertTrue(any("Mask" in c for c in r.controls))
 
+    def test_sensitive_data_and_minors_are_personal_data_even_if_not_declared_as_such(self):
+        for fact in ("sensitive_data", "minors"):
+            r = assess({fact: True, "external_api": True})
+            self.assertEqual(r.tier, "limited", fact)
+            self.assertTrue(any("Mask" in c for c in r.controls) and any("G1-G5" in c for c in r.controls), fact)
+            self.assertNotIn("No personal/confidential data", " ".join(r.reasons))
+
+    def test_vendor_gates_required_when_confidential_data_leaves(self):
+        self.assertTrue(any("G1-G5" in c for c in assess({"confidential_data": True, "external_api": True}).controls))
+        self.assertFalse(any("G1-G5" in c for c in assess({"confidential_data": True}).controls))
+
     def test_unknown_domain_is_flagged_not_fatal(self):
         r = assess({"domains": ["gardening"]})
         self.assertEqual(r.tier, "minimal")

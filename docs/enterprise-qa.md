@@ -16,7 +16,7 @@ Questions that come up when a company starts governing AI, with the answer this 
 | Question | Answer | Honest gap |
 |----------|--------|------------|
 | Are we covered by the EU AI Act? | It is used as a *conceptual* framework for tiers; it applies legally only if you place or use systems in the EU market | Not legal advice; confirm applicability with counsel |
-| Ley 21.719 (Chile)? | The DPIA template and crosswalk map the personal-data principles to technical controls | Verify the law's current status (postponement proposal reported); article references intentionally omitted |
+| Ley 21.719 (Chile)? | The DPIA template and crosswalk map the personal-data principles to technical controls | Entry into force postponed to 15 October 2027 by Ley 21.855, per secondary sources: confirm it in the official text; article references intentionally omitted |
 | ISO/IEC 42001 / NIST AI RMF? | The crosswalk shows which control supports which expectation | Mappings are indicative, **not** a certification claim |
 | Do we need a DPIA? | If personal data is processed in a way likely to create high risk (sensitive data, scale, profiling, minors, automated decisions). The CLI flags it | When in doubt, do it: it is also a design review |
 | What can employees paste into AI tools? | The policy's data-class table: public and internal in approved tools; personal data only if cleared and masked; restricted data never | Enforcement needs technical controls (DLP, tenant settings), not only a policy |

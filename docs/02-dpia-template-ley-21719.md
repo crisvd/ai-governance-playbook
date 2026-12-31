@@ -2,7 +2,7 @@
 
 *Adapted for Chile's Ley 21.719 (which reforms Ley 19.628) and written to also satisfy the spirit of GDPR Art. 35.*
 
-> ⚠️ Educational template, not legal advice. Ley 21.719 is scheduled to apply from **1 Dec 2026**; verify status and the Agency's guidance. Article references are intentionally omitted so this stays correct if numbering/guidance changes — have counsel add them for formal use.
+> ⚠️ Educational template, not legal advice. Ley 21.719 applies from **15 October 2027** (postponed from 1 December 2026 by Ley 21.855, per secondary sources checked on 25 December 2026); confirm it in the official text and check the Agency's guidance. Article references are intentionally omitted so this stays correct if numbering/guidance changes — have counsel add them for formal use.
 
 **When is a DPIA needed?** When the AI use case processes personal data in a way likely to create high risk for people: sensitive data, large scale, profiling or automated decisions, minors, monitoring, new technology applied to personal data. If in doubt, do it — it is also a good design review.
 

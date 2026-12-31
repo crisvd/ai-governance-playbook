@@ -25,13 +25,14 @@ It is written from the perspective of an engineer who has to ship, not a lawyer:
 | 6 | [Frameworks Crosswalk](docs/06-frameworks-crosswalk.md) | Mapping one control to NIST / ISO 42001 / EU AI Act / Ley 21.719 |
 | 7 | [`risk-triage` CLI](tools/risk_triage/) | Getting a first-pass risk tier + required controls from a YAML/JSON intake |
 
-Also: [Configuration & adaptation guide](docs/CONFIGURATION.md) (what to replace in each template, CLI fields, how to change the rules) and [What companies ask](docs/enterprise-qa.md).
+Also: [Configuration & adaptation guide](docs/CONFIGURATION.md) (what to replace in each template, CLI fields, how to change the rules) and [What companies ask](docs/enterprise-qa.md). [How AI was used](AI-USAGE.md).
 
 ## Quick start: triage a use case in 30 seconds
 
-No dependencies beyond Python 3.10+.
+No dependencies beyond Python 3.10+. Run it from the repository folder:
 
 ```bash
+git clone https://github.com/crisvd/ai-governance-playbook && cd ai-governance-playbook
 python -m tools.risk_triage examples/cv-screening.json
 ```
 
@@ -39,12 +40,12 @@ python -m tools.risk_triage examples/cv-screening.json
 Use case : Automatic CV screening
 Risk tier: HIGH
 Why:
-  - Employment / worker management is a high-risk domain (EU AI Act Annex III)
-  - Processes personal data with decisions affecting individuals
+  - Employment / worker management is a high-risk domain (EU AI Act Annex III, conceptual)
+  - Processes personal data
+  - Personal data used in decisions affecting individuals
 Required controls:
-  - Human review of every adverse decision (HITL)
-  - DPIA completed (docs/02-dpia-template-ley-21719.md)
-  - Bias testing across protected attributes
+  - Employees covered by the Acceptable Use Policy (docs/04-acceptable-use-policy.md)
+  - Ground answers in sources, show citations, refuse when unsure
   ...
 ```
 
@@ -69,7 +70,7 @@ Idea ──► risk-triage CLI ──► tier (minimal / limited / high / prohib
 ## Important disclaimers
 
 - This is **educational and operational guidance, not legal advice.** Have counsel review anything you adopt formally.
-- Ley 21.719 is scheduled to take effect on **1 December 2026**; a postponement proposal has been reported. **Verify the current status** in [LeyChile (BCN)](https://www.bcn.cl/leychile/navegar?idNorma=1209272) before relying on any date.
+- Ley 21.719 was due to take effect on 1 December 2026; **Ley 21.855 (published 23 November 2026) postponed it to 15 October 2027**, according to secondary sources checked on 25 December 2026. **Confirm it in the official text** at [LeyChile (BCN)](https://www.bcn.cl/leychile/navegar?idNorma=1209272) before relying on any date.
 - Vendor facts (retention, residency, certifications) change often. The matrix is a **template**: fill it from the vendor's current contract/DPA, and date every entry.
 
 ## Contributing
